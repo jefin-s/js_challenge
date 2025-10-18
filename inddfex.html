@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+
+        const genericFetchdata= async(url)=>{
+            try{
+   const response= await fetch(url)
+      const data= await response.json()
+ return[data,null]
+         }
+         catch(error){
+        return[null,error]
+         }
+        }
+         const f=async()=>{
+        
+          const [data,error]=await  genericFetchdata( 'https://jsonplaceholder.typicode.com/todos/1')
+         if(data){
+            console.log(data);
+            return
+            
+         }
+         console.log(error);
+         
+        
+            
+            }
+
+f()
+    </script>
+    </body>
+</html>

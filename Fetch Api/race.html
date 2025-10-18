@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let p=new Promise((r,e)=>{
+    // r(["jefiin","neha"])
+    e("Api fetching failed")
+
+})
+
+let p2=new Promise((r,e)=>{
+    r(["rasen","f"])
+   
+})
+let p3=new Promise((r,e)=>{
+    r(["sathyekkal hosue "])
+   
+})
+
+const allPromise= Promise.race([p,p2,p3])
+
+allPromise.then((r)=>{
+    console.log(r.flat())
+})
+.catch((error)=>{
+    console.log(error)
+})
+    </script>
+</body>
+</html>
